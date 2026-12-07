@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "code-review": {
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "devops-engineer": {
+      "commit": "a18b83dc75227e1900e1cdd450d5834dd6cf7e9f",
+      "computedHash": "a2df2992303b024a1f6c3f40bf28b2bd359087d3a43c9956665ebdffd7787cd5",
+      "skillPath": "plugin/skills/devops-engineer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "github-actions-templates": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "4cfaaba2a265ae01444e6d0b4f629ef6ce190c6ca336c83c99b8a9afec70f702",
+      "skillPath": "plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-testing-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "8113c05a831d4872c9294b0df26a335c09af423ee2e23d8b9b6817b300d96796",
+      "skillPath": "plugins/python-development/skills/python-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "tui-design": {
+      "commit": "b0e57fbd62a0824410498e7a026b0a4eebff40ba",
+      "computedHash": "7b2a590296506af9ac2bd54c19b60aafa099f6856ed4ec2517c9de0ab669e705",
+      "skillPath": "skills/tui-design/SKILL.md",
+      "source": "bateau84/skills",
+      "sourceType": "github"
+    },
+    "user-story": {
+      "commit": "c91f68abad52a89abffbb2e59b60a7c58e578a85",
+      "computedHash": "d2f39a6b17e9635da6c93003029c6ade7a20c17a44b0a17bf871bb0faabb33ed",
+      "skillPath": "skills/user-story/SKILL.md",
+      "source": "deanpeters/Product-Manager-Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

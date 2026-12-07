@@ -1,0 +1,36 @@
+[project]
+name = "build-harness"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.29.0",
+    "textual>=8.2.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+hernnessy = "hernnessy.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hernnessy"]
+
+[tool.ruff]
+extend-exclude = [".agents"]
+
+[dependency-groups]
+dev = [
+    "textual-dev>=1.8.0",
+]
+lint = [
+    "ruff>=0.17.6",
+]
+test = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+type-checker = [
+    "ty>=1.2.0",
+]
