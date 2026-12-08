@@ -173,7 +173,7 @@ State names used below map to data-model message status (`complete|streaming|abo
 ### 3.2 Layout @80×24
 
 ```
-Hernnessy — fix parser ······························· build-harness   row 1  title-bar text
+Hernnessy — fix parser ······························· hernnessy   row 1  title-bar text
 ────────────────────────────────────────────────────────────────────────  row 2  title-bar bottom border
 you> fix the failing test in tests/test_parser.py                       row 3
                                                                         row 4

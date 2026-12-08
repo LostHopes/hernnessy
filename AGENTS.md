@@ -1,4 +1,4 @@
-# build-harness — agent notes
+# hernnessy — agent notes
 
 ## Stack & setup
 - Python `>=3.14`, managed exclusively with uv (`pyproject.toml` + `uv.lock`).

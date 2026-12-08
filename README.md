@@ -125,6 +125,17 @@ point `api_key_env` at *any* environment variable containing a non-empty
 dummy value — Hernnessy sends it as `Authorization: Bearer …`, but refuses
 to send requests when no key is read. There is no "no key" mode.
 
+**Deployment-style bases (Azure/Foundry `openai/deployments`).** If
+`base_url` ends with `/deployments`, Hernnessy inserts `model` as the
+deployment name, so `base_url = "https://host/openai/deployments"` and
+`model = "my-deployment"` call
+`https://host/openai/deployments/my-deployment/chat/completions`. You can
+also set `base_url` to a path that already includes the deployment
+(`…/openai/deployments/<model_id>`), or to the full endpoint ending in
+`/chat/completions`; either is used as-is (never doubled). A query string
+on `base_url` is preserved, e.g. `…/openai/deployments?api-version=…`
+become `…/openai/deployments/<model_id>/chat/completions?api-version=…`.
+
 **Multiple profiles.** `[providers.<name>]` tables define profiles;
 `active_profile` picks one (otherwise the first). Profiles merge per key
 across global and project files. Switch at runtime from **Settings →
@@ -797,7 +808,11 @@ still applies to compound commands.
 
 `POST {base_url}/chat/completions`, `Authorization: Bearer <key from
 api_key_env>`, `Content-Type: application/json`, body `{model, messages,
-stream: true, tools?}`. OpenAI-style messages; assistant `tool_calls`
+stream: true, tools?}`. The endpoint URL is resolved from `base_url` and
+`model`: a base ending in `/deployments` inserts the model id
+(`…/openai/deployments/<model_id>/chat/completions`), a base already
+ending in `/chat/completions` is used as-is, and any other base just gets
+`/chat/completions` appended. OpenAI-style messages; assistant `tool_calls`
 `[{id, type: "function", function: {name, arguments}}]`; tool results
 `{role: "tool", tool_call_id, content}`; system prompt prepended. SSE
 `data:` lines; `[DONE]`; `choices[].delta.content`; `choices[].delta.
@@ -919,7 +934,7 @@ pyproject.toml  uv.lock
 | Banner: missing API key; env var `X` not set | `export X="…"` in your shell *before* launching; `X` is `api_key_env`, not the key; Hernnessy checks `os.environ[X]` non-empty at send time. Local servers still need a non-empty dummy value. |
 | `HTTP 401` | Check key value in `X`, provider account, `api_key_env`, `base_url`. Hernnessy names `X`. |
 | `HTTP 429` / `HTTP 5xx` / timeout | Retried with backoff up to `retries`; reduce rate; check provider status; raise `timeout`; non-retryable 4xx reported as-is. `request timed out after Ns`. |
-| `connection error` | Check `base_url` reachable; include `/v1`; provider up; DNS/proxy. `base_url` gets `/chat/completions` appended. |
+| `connection error` | Check `base_url` reachable; include `/v1` (or `/openai/deployments` for deployment-style endpoints); provider up; DNS/proxy. Hernnessy appends `/chat/completions`, inserting `<model_id>` after `/deployments`. |
 | Provider errors on streaming/tool calls | Confirm SSE streaming + tool-calling support on the provider; "OpenAI-compatible" varies. |
 | Context limit reached; turn blocked | Start a new session (`Ctrl+S` → `n`, or palette New session); sessions aren't compacted; check `context_limit`. |
 | Stopped — max iterations reached | `max_iterations`; break the task up; check `max_iterations` value; `subagent_max_iterations`. |

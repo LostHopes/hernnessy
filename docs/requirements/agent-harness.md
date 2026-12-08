@@ -11,7 +11,7 @@
 
 ## 1. Context & problem
 
-`build-harness` is a personal exercise: build **Hernnessy**, a **coding agent harness** in Python + Textual. The harness is the layer around the model — the agent loop, tools, sessions, permissions and subagents — not a product or LMS on top of it. "It must be just a harness."
+`hernnessy` is a personal exercise: build **Hernnessy**, a **coding agent harness** in Python + Textual. The harness is the layer around the model — the agent loop, tools, sessions, permissions and subagents — not a product or LMS on top of it. "It must be just a harness."
 
 The repo currently has no product code, package layout or entrypoint; Textual is the only runtime dependency (`pyproject.toml`). The existing `.opencode/agents/*.md` files are format prior art only; Hernnessy does not import them (D10, see §9).
 

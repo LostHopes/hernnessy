@@ -12,6 +12,7 @@ import time
 from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
+from urllib.parse import quote
 
 import httpx
 
@@ -67,6 +68,36 @@ def redact(text: str, *secrets: str) -> str:
         if secret:
             out = out.replace(secret, "•••")
     return out
+
+
+def chat_completions_url(base_url: str, model: str) -> str:
+    """Resolve the chat-completions endpoint from a base URL and model.
+
+    Three base shapes are supported (trailing slashes are ignored; any query
+    string is preserved and kept at the end of the resolved URL):
+
+    * standard OpenAI-compatible base (e.g. ``https://api.openai.com/v1``)
+      → ``<base>/chat/completions``;
+    * deployment-style base ending in ``/deployments`` (Azure/Foundry-style,
+      e.g. ``https://host/openai/deployments``) → the model id is inserted as
+      the deployment segment:
+      ``<base>/<model_id>/chat/completions``;
+    * a base that already names the full endpoint (ends with
+      ``/chat/completions``) → used as-is and never doubled.
+    """
+    base = base_url.strip()
+    if not base:
+        return base
+    path, has_query, query = base.partition("?")
+    path = path.rstrip("/")
+    deployment = quote(model.strip(), safe="")
+    if path.endswith("/chat/completions"):
+        resolved = path
+    elif path.endswith("/deployments") and deployment:
+        resolved = f"{path}/{deployment}/chat/completions"
+    else:
+        resolved = f"{path}/chat/completions"
+    return f"{resolved}?{query}" if has_query else resolved
 
 
 def to_wire(messages: list[dict]) -> list[dict]:
@@ -130,7 +161,7 @@ async def stream_chat(
     debug: DebugFn | None = None,
 ) -> AsyncIterator[StreamEvent]:
     """Stream one chat completion; yields TextDelta/ToolCallDelta/StreamDone."""
-    url = profile.base_url.rstrip("/") + "/chat/completions"
+    url = chat_completions_url(profile.base_url, profile.model)
     payload: dict = {
         "model": profile.model,
         "messages": wire_messages,
